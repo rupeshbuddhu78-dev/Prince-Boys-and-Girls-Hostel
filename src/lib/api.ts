@@ -8,7 +8,7 @@ export type AdmissionRecord={_id:string;status:'Submitted'|'Under Review'|'Docum
 export type FeedbackRecord={_id:string;name?:string;phone:string;rating:number;message:string;status:'new'|'reviewed'|'resolved';createdAt:string};
 export type WeeklyMenuDay={day:string;highlight:string;meals:{label:string;items:string}[]};
 export type SiteContent={
-  brandName:string;tagline:string;navStory:string;navBranches:string;navBoys:string;navGirls:string;navLiving:string;navContact:string;
+  brandName:string;logoUrl?:string;tagline:string;navStory:string;navBranches:string;navBoys:string;navGirls:string;navLiving:string;navContact:string;
   heroEyebrow:string;heroTitle:string;heroDescription:string;heroImage:string;
   storyTitle:string;storyDescription:string;storyImage:string;foodTitle:string;foodDescription:string;
   menuItems:string[];weeklyMenu:WeeklyMenuDay[];galleryImages:string[];contactPhone:string;contactEmail:string;contactAddress:string;
@@ -20,7 +20,7 @@ const roomSet=(base:number):Room[]=>[
   {number:'202',floor:2,category:'Four Sharing',beds:4,available:3,rent:base-600,features:['Study zone','Storage','Common balcony']}
 ];
 export const demoSiteContent:SiteContent={
-  brandName:'Prince Boys and Girls Hostel',tagline:'Student residences · Patna',navStory:'Our story',navBranches:'Branches',navBoys:'Boys hostel',navGirls:'Girls hostel',navLiving:'Living',navContact:'Contact',
+  brandName:'Prince Boys and Girls Hostel',logoUrl:'',tagline:'Student residences · Patna',navStory:'Our story',navBranches:'Branches',navBoys:'Boys hostel',navGirls:'Girls hostel',navLiving:'Living',navContact:'Contact',
   heroEyebrow:'Comfortable student living across Patna',heroTitle:'Find your place to grow.',heroDescription:'Explore five thoughtfully planned sample residences, compare room options by area, and check the weekly food routine before you enquire.',heroImage:'/images/hostel-room.jpg',
   storyTitle:'A good place to come back to.',storyDescription:'From a quiet study corner to a dependable mess routine, each Prince residence is designed around the everyday needs of students and families.',storyImage:'/images/study-space.jpg',foodTitle:'A fresh menu, every day',foodDescription:'See the complete seven-day sample menu. The owner can update every meal from the admin workspace.',
   menuItems:['Breakfast · Poha, fruit and tea','Lunch · Dal, seasonal sabzi, rice and roti','Evening · Tea and a light snack','Dinner · Freshly prepared vegetarian meal'],
