@@ -4,4 +4,4 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /student
 Disallow: /login
-Sitemap: /sitemap.xml
+Sitemap: https://prince-boys-and-girls-hostel.onrender.com/sitemap.xml

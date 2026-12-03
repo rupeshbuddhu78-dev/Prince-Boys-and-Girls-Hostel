@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Add absolute URLs for real, indexable pages after configuring the canonical business domain. -->
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/about</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/director</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/branches</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/boys-hostels</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/girls-hostels</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/rooms</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/facilities</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/food-menu</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/gallery</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/booking</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/booking-status</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/testimonials</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/feedback</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/contact</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/faq</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/rules</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/payments</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/privacy</loc></url>
+  <url><loc>https://prince-boys-and-girls-hostel.onrender.com/terms</loc></url>
 </urlset>
