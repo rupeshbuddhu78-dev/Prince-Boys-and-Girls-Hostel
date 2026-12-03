@@ -2,6 +2,7 @@ export type Branch={_id:string;name:string;type:'Boys'|'Girls';locality:string;a
 export type Session={accessToken:string;user:{id:string;name:string;role:string;branchIds:string[]}};
 export type BookingStatusRecord={reference:string;status:string;hostelType:string;category:string;joiningDate:string};
 export type BookingRecord={_id:string;reference:string;name:string;phone:string;guardianName?:string;guardianPhone?:string;email?:string;hostelType:string;category:string;joiningDate:string;status:'Submitted'|'Under Review'|'Documents Required'|'Approved'|'Rejected';createdAt:string};
+export type AdmissionRecord={_id:string;status:'Submitted'|'Under Review'|'Documents Required'|'Approved'|'Rejected';joiningDate:string;roomPreference?:string;userId?:{name:string;email?:string;phone?:string;status:string};branchId?:{name:string;type:string}};
 export type FeedbackRecord={_id:string;name?:string;phone:string;rating:number;message:string;status:'new'|'reviewed'|'resolved';createdAt:string};
 export type SiteContent={
   brandName:string;tagline:string;navStory:string;navBranches:string;navBoys:string;navGirls:string;navLiving:string;navContact:string;
@@ -28,6 +29,8 @@ export const api={
   createBooking:(form:Record<string,unknown>)=>request<{reference:string;status:string}>('/bookings',{method:'POST',body:JSON.stringify(form)}),
   bookingStatus:(reference:string,phone:string)=>request<BookingStatusRecord>('/bookings/status',{method:'POST',body:JSON.stringify({reference,phone})}),
   bookingList:()=>request<BookingRecord[]>('/bookings'),
+  admissionList:()=>request<AdmissionRecord[]>('/owner/admissions'),
+  reviewAdmission:(id:string,status:AdmissionRecord['status'])=>request<AdmissionRecord>(`/owner/admissions/${id}/status`,{method:'PATCH',body:JSON.stringify({status})}),
   reviewBooking:(id:string,status:BookingRecord['status'])=>request<BookingRecord>(`/bookings/${id}/review`,{method:'POST',body:JSON.stringify({status})}),
   submitFeedback:(form:{name:string;phone:string;rating:number;message:string})=>request<{id:string;status:string}>('/feedback',{method:'POST',body:JSON.stringify(form)}),
   feedbackList:()=>request<FeedbackRecord[]>('/owner/feedback'),

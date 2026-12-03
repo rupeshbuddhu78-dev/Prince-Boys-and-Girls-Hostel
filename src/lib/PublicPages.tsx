@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, CalendarDays, Check, Clock3, MapPin, MessageSquareText, ShieldCheck, Star } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { api, demoBranches, demoSiteContent, type BookingRecord, type FeedbackRecord } from './api';
+import { api, demoBranches, demoSiteContent, type AdmissionRecord, type BookingRecord, type FeedbackRecord } from './api';
 
 function PageHeading({eyebrow,title,description}:{eyebrow:string;title:string;description:string}){
   useEffect(()=>{
@@ -109,6 +109,17 @@ export function FeedbackPage(){
 }
 
 
+
+
+
+export function AdmissionInbox(){
+  const client=useQueryClient();const {data:records=[],isLoading,error}=useQuery({queryKey:['ownerAdmissions'],queryFn:api.admissionList});const [notice,setNotice]=useState('');
+  async function setStatus(record:AdmissionRecord,status:AdmissionRecord['status']){setNotice('');try{await api.reviewAdmission(record._id,status);await client.invalidateQueries({queryKey:['ownerAdmissions']});setNotice(status==='Approved'?'Application approved and student login activated. No bed was allocated.':'Application status updated.')}catch(err){setNotice(err instanceof Error?err.message:'Could not update application status.')}}
+  if(isLoading)return <div className="empty">Loading admission applications…</div>;
+  if(error)return <div className="error" role="alert">{error instanceof Error?error.message:'Admissions inbox unavailable.'}</div>;
+  if(!records.length)return <div className="empty"><CalendarDays size={24}/><h3>No student applications</h3><p>New registrations appear here after submission to an active branch.</p></div>;
+  return <div className="booking-inbox"><div className="demo-notice"><ShieldCheck size={17}/><span>Admission review is separate from room allocation. Approving an application activates the student's account but does not reserve a bed.</span></div>{notice&&<p className="cms-saved" role="status">{notice}</p>}{records.map(record=><article className="booking-record" key={record._id}><div className="booking-record-head"><div><span className="eyebrow">{record.branchId?.type||'Hostel'} · {record.branchId?.name||'Branch'}</span><h3>{record.userId?.name||'Applicant'} · {record.status}</h3><p>{record.roomPreference||'Room preference not recorded'} · Joining {new Date(record.joiningDate).toLocaleDateString('en-IN')}</p></div><select value={record.status} aria-label={`Application status for ${record.userId?.name||'applicant'}`} onChange={e=>setStatus(record,e.target.value as AdmissionRecord['status'])}><option value="Submitted">Submitted</option><option value="Under Review">Under review</option><option value="Documents Required">Documents required</option><option value="Approved">Approve · activate login</option><option value="Rejected">Reject · disable login</option></select></div><div className="booking-contacts">{record.userId?.phone&&<a href={`tel:${record.userId.phone.replace(/[^+0-9]/g,'')}`}>{record.userId.phone}</a>}{record.userId?.email&&<a href={`mailto:${record.userId.email}`}>{record.userId.email}</a>}</div></article>)}</div>;
+}
 
 export function BookingInbox(){
   const client=useQueryClient();const {data:records=[],isLoading,error}=useQuery({queryKey:['ownerBookings'],queryFn:api.bookingList});const [notice,setNotice]=useState('');

@@ -14,3 +14,4 @@
 @media(max-width:680px){.demo-site-alert{font-size:10px;gap:7px;padding:9px 10px}.demo-site-alert strong{white-space:normal}}
 .back-site.logout{border:0;background:transparent;text-align:left;width:100%;cursor:pointer}
 .booking-inbox{display:grid;gap:12px}.booking-record{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px}.booking-record-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.booking-record-head h3{font:700 14px Manrope;margin:7px 0 4px}.booking-record-head p,.booking-record>p{font-size:11px;color:var(--muted);margin:5px 0}.booking-record-head select{max-width:190px;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff}.booking-contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.booking-contacts a{font-size:10px;color:var(--pine)}
+.admission-status-note{font-size:10px;color:#79623b;background:#fff8e9;padding:10px;border-radius:7px;margin:0 0 12px}
