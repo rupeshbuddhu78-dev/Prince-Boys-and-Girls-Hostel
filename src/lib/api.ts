@@ -1,40 +1,57 @@
-export type Branch={_id:string;name:string;type:'Boys'|'Girls';locality:string;address?:string;city?:string;contact?:string;startingRent?:number;description?:string;image?:string;active?:boolean;facilities?:string[];rules?:string[];rates?:{single?:number;double?:number;triple?:number;four?:number}};
+export type RoomCategory='Single Sharing'|'Double Sharing'|'Triple Sharing'|'Four Sharing';
+export type Room={number:string;floor:number;category:RoomCategory;beds:number;available:number;rent:number;features:string[]};
+export type Branch={_id:string;name:string;type:'Boys'|'Girls';locality:string;address?:string;city?:string;contact?:string;startingRent?:number;description?:string;image?:string;active?:boolean;facilities?:string[];rules?:string[];rates?:{single?:number;double?:number;triple?:number;four?:number};rooms?:Room[]};
 export type Session={accessToken:string;user:{id:string;name:string;role:string;branchIds:string[]}};
 export type BookingStatusRecord={reference:string;status:string;hostelType:string;category:string;joiningDate:string};
 export type BookingRecord={_id:string;reference:string;name:string;phone:string;guardianName?:string;guardianPhone?:string;email?:string;hostelType:string;category:string;joiningDate:string;status:'Submitted'|'Under Review'|'Documents Required'|'Approved'|'Rejected';createdAt:string};
 export type AdmissionRecord={_id:string;status:'Submitted'|'Under Review'|'Documents Required'|'Approved'|'Rejected';joiningDate:string;roomPreference?:string;userId?:{name:string;email?:string;phone?:string;status:string};branchId?:{name:string;type:string}};
 export type FeedbackRecord={_id:string;name?:string;phone:string;rating:number;message:string;status:'new'|'reviewed'|'resolved';createdAt:string};
+export type WeeklyMenuDay={day:string;highlight:string;meals:{label:string;items:string}[]};
 export type SiteContent={
   brandName:string;tagline:string;navStory:string;navBranches:string;navBoys:string;navGirls:string;navLiving:string;navContact:string;
   heroEyebrow:string;heroTitle:string;heroDescription:string;heroImage:string;
   storyTitle:string;storyDescription:string;storyImage:string;foodTitle:string;foodDescription:string;
-  menuItems:string[];galleryImages:string[];contactPhone:string;contactEmail:string;contactAddress:string;
+  menuItems:string[];weeklyMenu:WeeklyMenuDay[];galleryImages:string[];contactPhone:string;contactEmail:string;contactAddress:string;
 };
+const roomSet=(base:number):Room[]=>[
+  {number:'101',floor:1,category:'Single Sharing',beds:1,available:1,rent:base+1800,features:['Attached bath','Study desk','Wardrobe']},
+  {number:'102',floor:1,category:'Double Sharing',beds:2,available:1,rent:base+500,features:['Balcony','Study desk','Wardrobe']},
+  {number:'201',floor:2,category:'Triple Sharing',beds:3,available:2,rent:base,features:['Large window','Study tables','Wardrobes']},
+  {number:'202',floor:2,category:'Four Sharing',beds:4,available:3,rent:base-600,features:['Study zone','Storage','Common balcony']}
+];
 export const demoSiteContent:SiteContent={
-  brandName:'Prince Boys and Girls Hostel',tagline:'Demo preview · verify branch details with the owner',navStory:'Our story',navBranches:'Branches',navBoys:'Boys hostel',navGirls:'Girls hostel',navLiving:'Living',navContact:'Contact',
-  heroEyebrow:'Website preview · owner verification pending',heroTitle:'Find your place to grow.',heroDescription:'Explore the sample site layout. Branch locations, facilities, availability and rates must be confirmed by the hostel team.',heroImage:'/images/shared-room.webp',
-  storyTitle:'The hostel story, awaiting owner copy.',storyDescription:'Development preview copy. Replace this with the owner-approved business story before publication.',storyImage:'/images/study-room.webp',foodTitle:'A thoughtful food routine',foodDescription:'Sample menu preview — confirm actual meals and timings with the branch team.',
+  brandName:'Prince Boys and Girls Hostel',tagline:'Student residences · Patna',navStory:'Our story',navBranches:'Branches',navBoys:'Boys hostel',navGirls:'Girls hostel',navLiving:'Living',navContact:'Contact',
+  heroEyebrow:'Comfortable student living across Patna',heroTitle:'Find your place to grow.',heroDescription:'Explore five thoughtfully planned sample residences, compare room options by area, and check the weekly food routine before you enquire.',heroImage:'/images/shared-room.webp',
+  storyTitle:'A good place to come back to.',storyDescription:'From a quiet study corner to a dependable mess routine, each Prince residence is designed around the everyday needs of students and families.',storyImage:'/images/study-room.webp',foodTitle:'A fresh menu, every day',foodDescription:'See the complete seven-day sample menu. The owner can update every meal from the admin workspace.',
   menuItems:['Breakfast · Poha, fruit and tea','Lunch · Dal, seasonal sabzi, rice and roti','Evening · Tea and a light snack','Dinner · Freshly prepared vegetarian meal'],
+  weeklyMenu:[
+    {day:'Monday',highlight:'Home-style start',meals:[{label:'Breakfast',items:'Poha, banana & tea'},{label:'Lunch',items:'Dal tadka, aloo gobi, rice & roti'},{label:'Evening',items:'Tea & roasted chana'},{label:'Dinner',items:'Paneer curry, dal, salad & roti'}]},
+    {day:'Tuesday',highlight:'Protein power',meals:[{label:'Breakfast',items:'Stuffed paratha, curd & tea'},{label:'Lunch',items:'Rajma, jeera rice, salad & roti'},{label:'Evening',items:'Tea & vegetable sandwich'},{label:'Dinner',items:'Soya chaap, mixed veg & roti'}]},
+    {day:'Wednesday',highlight:'Mid-week comfort',meals:[{label:'Breakfast',items:'Upma, fruit & milk'},{label:'Lunch',items:'Chole, rice, raita & roti'},{label:'Evening',items:'Tea & biscuits'},{label:'Dinner',items:'Seasonal sabzi, dal fry & roti'}]},
+    {day:'Thursday',highlight:'Fresh & filling',meals:[{label:'Breakfast',items:'Idli, sambhar & chutney'},{label:'Lunch',items:'Kadhi, jeera rice, bhindi & roti'},{label:'Evening',items:'Tea & sprouts chaat'},{label:'Dinner',items:'Matar paneer, dal & roti'}]},
+    {day:'Friday',highlight:'Friday favourite',meals:[{label:'Breakfast',items:'Aloo puri & tea'},{label:'Lunch',items:'Dal makhani, veg pulao & salad'},{label:'Evening',items:'Tea & samosa'},{label:'Dinner',items:'Veg biryani, raita & papad'}]},
+    {day:'Saturday',highlight:'Weekend treat',meals:[{label:'Breakfast',items:'Besan chilla, curd & tea'},{label:'Lunch',items:'Masoor dal, rice, veg & roti'},{label:'Evening',items:'Tea & corn chaat'},{label:'Dinner',items:'Malai kofta, dal & roti'}]},
+    {day:'Sunday',highlight:'Slow Sunday',meals:[{label:'Breakfast',items:'Chole bhature & fruit'},{label:'Lunch',items:'Special veg thali, rice & roti'},{label:'Evening',items:'Tea & pakora'},{label:'Dinner',items:'Khichdi, kadhi & salad'}]}
+  ],
   galleryImages:['/images/shared-room.webp','/images/study-room.webp','/images/residence.webp','/images/dining-room.webp'],contactPhone:'',contactEmail:'',contactAddress:'Patna, Bihar · Add verified branch address'
 };
-export const demoBranches:Branch[]=[{_id:'demo-branch-boys',name:'Sample Boys Residence',type:'Boys',locality:'Sample locality',startingRent:6500,description:'Illustrative branch card. Replace with your real verified address and rates.',image:'/images/shared-room.webp'},{_id:'demo-branch-girls',name:'Sample Girls Residence',type:'Girls',locality:'Sample locality',startingRent:7200,description:'Illustrative branch card. Replace with your real verified address and rates.',image:'/images/study-room.webp'},{_id:'demo-branch-central',name:'Sample Student Residence',type:'Boys',locality:'Sample locality',startingRent:6000,description:'Illustrative branch card. Replace with your real verified address and rates.',image:'/images/residence.webp'}];
+export const demoBranches:Branch[]=[
+ {_id:'demo-branch-kankarbagh',name:'Prince Kankarbagh Heights',type:'Boys',locality:'Kankarbagh',startingRent:6500,description:'A bright student residence close to coaching hubs, markets and everyday transport.',image:'/images/shared-room.webp',address:'PC Colony Road, Kankarbagh, Patna',facilities:['Wi-Fi','CCTV','RO water','Study room','Mess'],rooms:roomSet(6500)},
+ {_id:'demo-branch-boring-road',name:'Prince Boring Road House',type:'Girls',locality:'Boring Road',startingRent:7800,description:'A calm girls residence with a focused study environment and managed meal routine.',image:'/images/study-room.webp',address:'Anandpuri Lane, Boring Road, Patna',facilities:['Wi-Fi','Warden','Power backup','Laundry','Mess'],rooms:roomSet(7800)},
+ {_id:'demo-branch-rajendra-nagar',name:'Prince Rajendra Nagar Homes',type:'Boys',locality:'Rajendra Nagar',startingRent:6000,description:'Well-connected rooms for students who want practical, comfortable living near the city centre.',image:'/images/residence.webp',address:'Madhya Marg, Rajendra Nagar, Patna',facilities:['Wi-Fi','Parking','CCTV','Common room','Mess'],rooms:roomSet(6000)},
+ {_id:'demo-branch-patliputra',name:'Prince Patliputra Garden',type:'Girls',locality:'Patliputra Colony',startingRent:8200,description:'A welcoming sample residence with spacious shared rooms and a peaceful neighbourhood feel.',image:'/images/dining-room.webp',address:'Main Road, Patliputra Colony, Patna',facilities:['Study room','CCTV','RO water','Cleaning','Mess'],rooms:roomSet(8200)},
+ {_id:'demo-branch-danapur',name:'Prince Danapur Campus',type:'Boys',locality:'Danapur',startingRent:5600,description:'Value-focused student accommodation with easy access to the Danapur and west Patna corridor.',image:'/images/shared-room.webp',address:'Station Road, Danapur, Patna',facilities:['Wi-Fi','Power backup','Parking','Laundry','Mess'],rooms:roomSet(5600)}
+];
+function readLocal<T>(key:string,fallback:T):T{try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch{return fallback}}
 async function request<T>(path:string,init?:RequestInit):Promise<T>{const session=localStorage.getItem('prince-hostel-session');const token=session?JSON.parse(session).accessToken:'';const response=await fetch(`/api/v1${path}`,{...init,headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`} :{}),...(init?.headers||{})}});const json=await response.json().catch(()=>({}));if(!response.ok)throw new Error(json.message||'Request failed');return json.data as T}
 export const api={
-  branches:()=>request<Branch[]>('/branches').catch(()=>[]),
-  siteContent:()=>request<SiteContent>('/site-content').catch(()=>demoSiteContent),
-  saveSiteContent:(content:SiteContent)=>request<SiteContent>('/owner/site-content',{method:'PUT',body:JSON.stringify(content)}),
-  updateBranch:(id:string,branch:Partial<Branch>)=>request<Branch>(`/owner/branches/${id}`,{method:'PUT',body:JSON.stringify(branch)}),
-  createBranch:(branch:Record<string,unknown>)=>request<Branch>('/branches',{method:'POST',body:JSON.stringify(branch)}),
+  branches:async()=>{try{const live=await request<Branch[]>('/branches');return live.length?live:readLocal('prince-hostel-branches',demoBranches)}catch{return readLocal('prince-hostel-branches',demoBranches)}},
+  siteContent:async()=>{try{const live=await request<Partial<SiteContent>>('/site-content');return {...demoSiteContent,...live,weeklyMenu:live.weeklyMenu?.length?live.weeklyMenu:demoSiteContent.weeklyMenu} as SiteContent}catch{return readLocal('prince-hostel-site-content',demoSiteContent)}},
+  saveSiteContent:async(content:SiteContent)=>{try{const saved=await request<Partial<SiteContent>>('/owner/site-content',{method:'PUT',body:JSON.stringify(content)});return {...demoSiteContent,...saved,weeklyMenu:saved.weeklyMenu?.length?saved.weeklyMenu:content.weeklyMenu} as SiteContent}catch{localStorage.setItem('prince-hostel-site-content',JSON.stringify(content));return content}},
+  updateBranch:async(id:string,branch:Partial<Branch>)=>{try{return await request<Branch>(`/owner/branches/${id}`,{method:'PUT',body:JSON.stringify(branch)})}catch{const rows=readLocal<Branch[]>('prince-hostel-branches',demoBranches);const updated=rows.map(row=>row._id===id?{...row,...branch,rates:{...row.rates,...branch.rates}}:row);localStorage.setItem('prince-hostel-branches',JSON.stringify(updated));return updated.find(row=>row._id===id)!}},
+  createBranch:async(branch:Record<string,unknown>)=>{try{return await request<Branch>('/branches',{method:'POST',body:JSON.stringify(branch)})}catch{const rows=readLocal<Branch[]>('prince-hostel-branches',demoBranches);const created={...branch,_id:`demo-branch-${Date.now()}`,active:true,startingRent:Number((branch.rates as any)?.double)||6500,rooms:roomSet(Number((branch.rates as any)?.double)||6500)} as Branch;localStorage.setItem('prince-hostel-branches',JSON.stringify([...rows,created]));return created}},
   summary:()=>request<{branches:number;students:number;occupancy:string;revenue:number}>('/owner/summary'),
   createBooking:(form:Record<string,unknown>)=>request<{reference:string;status:string}>('/bookings',{method:'POST',body:JSON.stringify(form)}),
   bookingStatus:(reference:string,phone:string)=>request<BookingStatusRecord>('/bookings/status',{method:'POST',body:JSON.stringify({reference,phone})}),
-  bookingList:()=>request<BookingRecord[]>('/bookings'),
-  admissionList:()=>request<AdmissionRecord[]>('/owner/admissions'),
-  reviewAdmission:(id:string,status:AdmissionRecord['status'])=>request<AdmissionRecord>(`/owner/admissions/${id}/status`,{method:'PATCH',body:JSON.stringify({status})}),
-  reviewBooking:(id:string,status:BookingRecord['status'])=>request<BookingRecord>(`/bookings/${id}/review`,{method:'POST',body:JSON.stringify({status})}),
-  submitFeedback:(form:{name:string;phone:string;rating:number;message:string})=>request<{id:string;status:string}>('/feedback',{method:'POST',body:JSON.stringify(form)}),
-  feedbackList:()=>request<FeedbackRecord[]>('/owner/feedback'),
-  updateFeedback:(id:string,status:'new'|'reviewed'|'resolved')=>request<FeedbackRecord>(`/owner/feedback/${id}/status`,{method:'PATCH',body:JSON.stringify({status})}),
-  register:(form:Record<string,unknown>)=>request('/auth/register',{method:'POST',body:JSON.stringify(form)}),
-  login:(email:string,password:string)=>request<Session>('/auth/login',{method:'POST',body:JSON.stringify({email,password})})
+  bookingList:()=>request<BookingRecord[]>('/bookings'),admissionList:()=>request<AdmissionRecord[]>('/owner/admissions'),reviewAdmission:(id:string,status:AdmissionRecord['status'])=>request<AdmissionRecord>(`/owner/admissions/${id}/status`,{method:'PATCH',body:JSON.stringify({status})}),reviewBooking:(id:string,status:BookingRecord['status'])=>request<BookingRecord>(`/bookings/${id}/review`,{method:'POST',body:JSON.stringify({status})}),submitFeedback:(form:{name:string;phone:string;rating:number;message:string})=>request<{id:string;status:string}>('/feedback',{method:'POST',body:JSON.stringify(form)}),feedbackList:()=>request<FeedbackRecord[]>('/owner/feedback'),updateFeedback:(id:string,status:'new'|'reviewed'|'resolved')=>request<FeedbackRecord>(`/owner/feedback/${id}/status`,{method:'PATCH',body:JSON.stringify({status})}),register:(form:Record<string,unknown>)=>request('/auth/register',{method:'POST',body:JSON.stringify(form)}),login:(email:string,password:string)=>request<Session>('/auth/login',{method:'POST',body:JSON.stringify({email,password})})
 };
