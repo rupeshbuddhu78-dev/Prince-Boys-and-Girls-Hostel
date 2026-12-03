@@ -1,0 +1,108 @@
+openapi: 3.1.0
+info:
+  title: Prince Boys and Girls Hostel ERP API
+  version: 0.1.0
+  description: Versioned REST API. Public enquiries do not confirm a bed reservation.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Read API and MongoDB connectivity status
+      responses:
+        '200': {description: Health status}
+  /branches:
+    get:
+      summary: List active public branches
+      responses:
+        '200': {description: Public branch information only}
+    post:
+      summary: Create an active branch (owner/admin only)
+      security: [{bearerAuth: []}]
+      responses:
+        '201': {description: Branch created}
+  /auth/register:
+    post:
+      summary: Submit student account and admission details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, phone, password, branchId, joiningDate, permanentAddress, guardian]
+              properties:
+                name: {type: string, minLength: 2}
+                phone: {type: string}
+                email: {type: string, format: email}
+                password: {type: string, minLength: 12}
+                branchId: {type: string}
+                joiningDate: {type: string, format: date-time}
+                roomPreference: {type: string}
+                permanentAddress: {type: string}
+                guardian: {type: object}
+      responses:
+        '201': {description: Submitted for staff review}
+        '400': {description: Validation or eligibility error}
+  /auth/login:
+    post:
+      summary: Exchange account credentials for short-lived bearer token
+      responses:
+        '200': {description: Bearer token and basic user profile}
+        '401': {description: Invalid credentials}
+  /rooms:
+    get:
+      summary: List currently vacant bed categories for branch
+      parameters:
+        - {name: branchId, in: query, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Aggregated vacant beds and starting rent}
+  /bookings:
+    get:
+      summary: List branch-scoped booking requests (staff)
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Authorized enquiries}
+    post:
+      summary: Submit a non-binding booking availability enquiry
+      responses:
+        '201': {description: Enquiry saved; no bed is reserved}
+        '400': {description: Validation error}
+  /bookings/{id}/review:
+    post:
+      summary: Update booking review state (authorized branch staff)
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Updated booking}
+        '403': {description: Unauthorized branch}
+  /owner/summary:
+    get:
+      summary: Branch-scoped operational counts and settled fee totals
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Summary}
+  /expenses:
+    get:
+      summary: List branch-scoped expenses (authorized staff)
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Expense records}
+    post:
+      summary: Create pending branch expense (authorized staff)
+      security: [{bearerAuth: []}]
+      responses:
+        '201': {description: Expense submitted}
+  /students/me:
+    get:
+      summary: Read current student's own admission profile
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Student profile}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

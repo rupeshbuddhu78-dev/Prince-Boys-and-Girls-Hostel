@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /student
+Disallow: /login
+Sitemap: /sitemap.xml

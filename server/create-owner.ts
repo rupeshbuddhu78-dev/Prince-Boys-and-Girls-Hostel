@@ -1,0 +1,7 @@
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import argon2 from 'argon2';
+import { Schema,model,models } from 'mongoose';
+const User=models.User||model('User',new Schema({name:{type:String,required:true},email:{type:String,unique:true,lowercase:true},phone:String,passwordHash:{type:String,required:true,select:false},role:{type:String,default:'student'},branchIds:[{type:Schema.Types.ObjectId,ref:'Branch'}],status:{type:String,default:'pending'}},{timestamps:true}));
+async function main(){const uri=process.env.MONGODB_URI,email=process.env.OWNER_EMAIL?.toLowerCase(),password=process.env.OWNER_PASSWORD,name=process.env.OWNER_NAME,phone=process.env.OWNER_PHONE;if(!uri||!email||!password||password.length<16||!name||!phone)throw new Error('Set MONGODB_URI, OWNER_EMAIL, OWNER_PASSWORD (16+ chars), OWNER_NAME and OWNER_PHONE temporarily in the environment.');await mongoose.connect(uri);if(await User.exists({email}))throw new Error('An account with that email already exists; bootstrap is create-only.');await User.create({name,email,phone,passwordHash:await argon2.hash(password,{type:argon2.argon2id}),role:'owner',branchIds:[],status:'active'});console.log('Owner account created. Remove bootstrap variables from your shell/secret environment.');await mongoose.disconnect()}
+main().catch(async e=>{console.error(e.message);await mongoose.disconnect().catch(()=>{});process.exit(1)});
