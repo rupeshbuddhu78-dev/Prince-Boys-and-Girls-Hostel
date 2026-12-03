@@ -12,7 +12,8 @@
     "start": "tsx server/index.ts",
     "test": "vitest run",
     "lint": "eslint .",
-    "owner:bootstrap": "tsx server/create-owner.ts"
+    "owner:bootstrap": "tsx server/create-owner.ts",
+    "seed:demo": "tsx server/seed-demo.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

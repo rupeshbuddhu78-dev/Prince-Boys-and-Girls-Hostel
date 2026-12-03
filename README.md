@@ -15,9 +15,12 @@ React 19, Vite, TypeScript, Tailwind CSS v4, React Router, TanStack Query, React
 3. `pnpm install`
 4. `pnpm dev` starts Vite at port 3000 and Express at port 3001. Vite proxies `/api` to the API.
 5. Check `GET http://localhost:3001/api/v1/health` (database field should be `connected` once Mongo is configured).
-6. `pnpm typecheck`, `pnpm test`, `pnpm build`.
+6. To add the five demo branches, room beds, five students and the seven-day menu to MongoDB, run `pnpm seed:demo` once while `MONGODB_URI` points at the target database.
+7. `pnpm typecheck`, `pnpm test`, `pnpm build`.
 
 No demo owner/password is seeded. Create a privileged owner through an audited, one-time operational bootstrap process before using admin endpoints; do not expose a public self-service owner registration route. Student registration requires an existing active branch and is saved as `Submitted`; authorized staff must approve it and set fees.
+
+The demo seed creates five student records with IDs `PBH-DEMO-001` through `PBH-DEMO-005`. Their email addresses are `aarav.demo@princehostel.test`, `riya.demo@princehostel.test`, `aditya.demo@princehostel.test`, `ananya.demo@princehostel.test` and `rahul.demo@princehostel.test`; the seed prints the temporary demo password after completion. Change or remove these records before production use. The public branch API reads room availability from the `beds` collection, while the admin Website CMS stores the editable seven-day menu inside the MongoDB `sitecontents` record.
 
 ## Routes
 
