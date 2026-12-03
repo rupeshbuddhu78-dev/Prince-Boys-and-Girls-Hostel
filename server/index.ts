@@ -42,4 +42,15 @@ app.get('/api/v1/bookings',verify,roles('owner','admin','manager','receptionist'
 app.post('/api/v1/bookings/:id/review',verify,roles('owner','admin','manager','warden','receptionist'),wrap(async(req,res)=>{const d=z.object({status:z.enum(['Under Review','Documents Required','Approved','Rejected'])}).parse(req.body);const b=await Booking.findById(req.params.id);if(!b)return res.status(404).json({message:'Booking not found'});branchScope(req.actor!,String(b.branchId));b.status=d.status;await b.save();await audit(req,'review','Booking',String(b._id));res.json({data:b})}));
 if(process.env.NODE_ENV==='production'){const staticDir=path.join(process.cwd(),'dist');app.use(express.static(staticDir));app.get(/^(?!\/api\/).*/,(_req,res)=>res.sendFile(path.join(staticDir,'index.html')))}
 app.use((err:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(err instanceof z.ZodError)return res.status(400).json({message:'Input validation failed',issues:err.issues.map(x=>({path:x.path,message:x.message}))});const e=err as Error&{status?:number;code?:number};if(e.code===11000)return res.status(409).json({message:'A record with that unique value already exists'});console.error(e.message);res.status(e.status||500).json({message:e.status?e.message:'Internal server error'})});
-async function start(){if(process.env.MONGODB_URI){await mongoose.connect(process.env.MONGODB_URI,{maxPoolSize:15,minPoolSize:0,serverSelectionTimeoutMS:8000});console.log('MongoDB connected')}else console.warn('MONGODB_URI not set; database routes remain unavailable.');app.listen(port,'0.0.0.0',()=>console.log(`Hostel ERP API listening on ${port}`))}start().catch(e=>{console.error('Startup failed',e);process.exit(1)});
+async function start(){
+  if(process.env.MONGODB_URI){
+    try{
+      await mongoose.connect(process.env.MONGODB_URI,{maxPoolSize:15,minPoolSize:0,serverSelectionTimeoutMS:8000});
+      console.log('MongoDB connected');
+    }catch(e){
+      console.error('MongoDB connection failed; starting in degraded mode',e);
+    }
+  }else console.warn('MONGODB_URI not set; database routes remain unavailable.');
+  app.listen(port,'0.0.0.0',()=>console.log(`Hostel ERP API listening on ${port}`));
+}
+start().catch(e=>{console.error('Startup failed',e);process.exit(1)});
