@@ -13,6 +13,7 @@
     "test": "vitest run",
     "lint": "eslint .",
     "owner:bootstrap": "tsx server/create-owner.ts",
+    "owner:bootstrap:on-start": "tsx server/bootstrap-owner-on-start.ts",
     "seed:demo": "tsx server/seed-demo.ts"
   },
   "dependencies": {
