@@ -11,11 +11,11 @@ React 19, Vite, TypeScript, Tailwind CSS v4, React Router, TanStack Query, React
 ## Local setup
 
 1. Install Node.js 22+, pnpm 11+ and MongoDB (local service or Atlas).
-2. `cp .env.example .env`; set `MONGODB_URI`, and replace both JWT secrets with independent random values of at least 32 characters. Never commit `.env`.
+2. `cp .env.example .env`; set `MONGODB_URI`, replace both JWT secrets with independent random values of at least 32 characters, and optionally set `OWNER_EMAIL`, `OWNER_PASSWORD` (16+ characters), `OWNER_NAME` and `OWNER_PHONE` for a one-time owner bootstrap. Never commit `.env`.
 3. `pnpm install`
 4. `pnpm dev` starts Vite at port 3000 and Express at port 3001. Vite proxies `/api` to the API.
 5. Check `GET http://localhost:3001/api/v1/health` (database field should be `connected` once Mongo is configured).
-6. To add the five demo branches, room beds, five students and the seven-day menu to MongoDB, run `pnpm seed:demo` once while `MONGODB_URI` points at the target database.
+6. To add the five demo branches, room beds, five students and the seven-day menu to MongoDB, run `pnpm seed:demo` once while `MONGODB_URI` points at the target database. Login will not work until MongoDB is connected and an owner or seeded student exists.
 7. `pnpm typecheck`, `pnpm test`, `pnpm build`.
 
 No demo owner/password is seeded. Create a privileged owner through an audited, one-time operational bootstrap process before using admin endpoints; do not expose a public self-service owner registration route. Student registration requires an existing active branch and is saved as `Submitted`; authorized staff must approve it and set fees.
@@ -37,7 +37,7 @@ Initial Mongoose models are in `server/index.ts`; data architecture, tenant/bran
 
 ## Security and operations
 
-Read `docs/SECURITY.md` before launch. API uses Argon2id, Zod validation, short-lived signed access tokens, RBAC middleware, rate limits and security headers. This starter does not yet deliver refresh-token rotation, MFA, secure cookie sessions, login OTP, retention/deletion policy enforcement, provider webhooks, private upload vault, full module-permission UI, or independent penetration testing. Browser login is not wired to the backend token/session API yet; workspace screens are an operator-facing shell, not a bypass or a real authenticated session. Admin API routes still enforce auth and branch membership. Do not call the UI a production security boundary.
+Read `docs/SECURITY.md` before launch. API uses Argon2id, Zod validation, short-lived signed access tokens, RBAC middleware, rate limits and security headers. Browser login now exchanges credentials for a bearer token and stores the short-lived session locally for the portal; refresh-token rotation, MFA, secure cookie sessions, login OTP, retention/deletion policy enforcement, provider webhooks, private upload vault, full module-permission UI, and independent penetration testing are still not included. Admin API routes enforce auth and branch membership. Do not call the UI a production security boundary.
 
 For production configure HTTPS, strict origin allowlists, secure session-cookie policy, managed secret store, MongoDB least-privilege network rules, backups/restore rehearsals, audit-log retention, monitoring, error redaction, CSP review, privacy/legal disclosures, provider webhooks and load tests. `k6/` contains a starting test plan only. No 10k-concurrent-user performance claim is made.
 
