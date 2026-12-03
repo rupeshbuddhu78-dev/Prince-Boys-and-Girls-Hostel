@@ -17,15 +17,15 @@ async function main(){
   const email=process.env.OWNER_EMAIL?.trim().toLowerCase();
   const password=process.env.OWNER_PASSWORD;
   const name=process.env.OWNER_NAME?.trim();
-  const phone=process.env.OWNER_PHONE?.trim();
+  const phone=process.env.OWNER_PHONE?.trim()||'not-provided';
 
   // No bootstrap values means normal service startup; do not block production.
   if(!email&&!password&&!name&&!phone){
     console.log('Owner bootstrap skipped: OWNER_* variables are not configured.');
     return;
   }
-  if(!uri||!email||!password||password.length<16||!name||!phone){
-    throw new Error('Owner bootstrap requires MONGODB_URI, OWNER_EMAIL, OWNER_PASSWORD (16+ chars), OWNER_NAME and OWNER_PHONE.');
+  if(!uri||!email||!password||password.length<16||!name){
+    throw new Error('Owner bootstrap requires MONGODB_URI, OWNER_EMAIL, OWNER_PASSWORD (16+ chars) and OWNER_NAME.');
   }
 
   await mongoose.connect(uri);
